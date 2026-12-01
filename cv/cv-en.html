@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fernando Heredia Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+  <div class="page">
+    <header class="head">
+      <div>
+        <h1>Fernando Heredia</h1>
+        <p class="role">Backend Developer · PHP/Laravel · Node.js/TypeScript</p>
+      </div>
+      <div class="contact">
+        <strong>Valencia, Spain</strong><br>
+        <a href="mailto:fernandoheredia33@gmail.com">fernandoheredia33@gmail.com</a><br>
+        <a href="https://www.linkedin.com/in/fernando-heredia-25b75b61/">linkedin.com/in/fernando-heredia-25b75b61</a><br>
+        <a href="https://github.com/nanocarp01">github.com/nanocarp01</a>
+      </div>
+    </header>
+
+    <div class="cols">
+      <main class="main">
+        <section>
+          <h2>Profile</h2>
+          <p class="lead">Backend developer focused on <strong>PHP/Laravel</strong> and <strong>Node.js/TypeScript</strong>. I work in the online gaming industry: multi-currency wallets, payment integrations and microservices, where balances can't be duplicated and financial reports have to be exact. Previous experience integrating APIs, CRMs and n8n automations, and connecting real-world systems (electronic invoicing, payment providers, routers and biometric clocks).</p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+
+          <article class="job">
+            <div class="job__top">
+              <h3>Backend Developer <span>· Degestec</span></h3>
+              <span class="job__date">Jun 2025 — present</span>
+            </div>
+            <p class="job__place">Valencia, Spain · online casino platform and bingo hall management</p>
+            <ul class="bullets">
+              <li>Core casino backend (Laravel 12): player and back-office API, multi-currency wallets, deposits and withdrawals, reports and real-time updates with Reverb.</li>
+              <li>Seamless integration with game aggregators and providers: idempotent wallet, HMAC v2 signing, concurrency control and late transactions.</li>
+              <li>Designing and building microservices from scratch (Node.js, TypeScript, Prisma, Kafka), with signed webhooks and anti-replay protection.</li>
+              <li>Financial and regulatory reports for Spain and Chile, and a payments platform with bank reconciliation.</li>
+              <li>Quality: Pest tests, PHPStan, OpenAPI, CI and Conventional Commits.</li>
+            </ul>
+            <p class="tech">Laravel · Node.js · TypeScript · Prisma · Kafka · MariaDB · PostgreSQL · Docker · Sentry</p>
+          </article>
+
+          <article class="job">
+            <div class="job__top">
+              <h3>Junior Web Developer <span>· KOVA BUILDER</span></h3>
+              <span class="job__date">Mar 2024 — May 2025</span>
+            </div>
+            <p class="job__place">Valencia, Spain · lead generation, automation and integrations</p>
+            <ul class="bullets">
+              <li>Integrated and maintained lead-generation APIs and data sync between external platforms and in-house systems.</li>
+              <li>Business process automation with n8n and integrations with Tipimail, Bitrix and other CRMs.</li>
+              <li>Refactored internal systems to scale growing products, and implemented cookie banners with Cookiebot.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job__top">
+              <h3>Full Stack Developer <span>· ONE Internet</span></h3>
+              <span class="job__date">Jan 2022 — Mar 2023</span>
+            </div>
+            <p class="job__place">Mendoza, Argentina · internal systems for an internet service provider</p>
+            <ul class="bullets">
+              <li>Electronic invoicing connected to the AFIP (tax authority) Web Service, and payment files for payment providers, importing their responses to reconcile payments.</li>
+              <li>Service suspension and bandwidth throttling over SSH on routers, and Mikrotik queue sync with the database.</li>
+              <li>Biometric clock sync for staff attendance, and an inventory system.</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <aside class="side">
+        <section>
+          <h2>Stack</h2>
+          <h3>Backend</h3>
+          <ul class="chips"><li>PHP 8</li><li>Laravel</li><li>Node.js</li><li>TypeScript</li><li>Prisma</li><li>Sanctum</li><li>Python</li><li>Django</li></ul>
+          <h3>Data &amp; messaging</h3>
+          <ul class="chips"><li>MariaDB</li><li>PostgreSQL</li><li>MySQL</li><li>Kafka</li><li>Reverb</li></ul>
+          <h3>Quality &amp; infrastructure</h3>
+          <ul class="chips"><li>Pest</li><li>PHPStan</li><li>OpenAPI</li><li>Docker</li><li>Sentry</li><li>Git</li><li>CI</li></ul>
+          <h3>Frontend</h3>
+          <ul class="chips"><li>Vue</li><li>Nuxt</li><li>JavaScript</li><li>Tailwind</li></ul>
+        </section>
+
+        <section>
+          <h2>Home server</h2>
+          <p>I run my own Ubuntu server with Docker Compose, published through Cloudflare Tunnel on my own domain with no open ports. It has staging, Grafana monitoring and alerts, Loki logs, encrypted off-site backups and n8n.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="projects-wrap">
+      <h2>Side projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>HR Manager <span>rrhh.fhnano.com</span></h3>
+          <p>Team-built HR management system with staging and documentation. Laravel 12, Nuxt 3, MySQL.</p>
+        </article>
+        <article class="project">
+          <h3>TicketWise</h3>
+          <p>Supermarket receipt PWA with local OCR and push alerts. Node.js, React, SQLite.</p>
+        </article>
+        <article class="project">
+          <h3>Patitas a Casa</h3>
+          <p>Lost and adoptable pets with a map and real-time chat. Laravel, Reverb, Nuxt 4.</p>
+        </article>
+        <article class="project">
+          <h3>My Library</h3>
+          <p>Personal library where books are sorted by dragging them onto shelves. Vue 3, Express, Prisma.</p>
+        </article>
+        <article class="project">
+          <h3>Olivery</h3>
+          <p>Desktop robot with an ESP32, OLED face, vision, voice and AI, controlled from the phone. C++, Python.</p>
+        </article>
+        <article class="project">
+          <h3>GymApp</h3>
+          <p>Training and nutrition app with routines, calories and weight tracking. React Native, Expo.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

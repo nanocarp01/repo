@@ -11,6 +11,7 @@ const EN = {
   "hero.lead": "I build APIs, wallets and microservices for online gaming platforms, with a focus on security, concurrency and making sure the numbers always add up.",
   "hero.cta1": "View experience",
   "hero.cta2": "Let's talk",
+  "hero.cv": "Download CV",
 
   "stats.years": "years of experience as a developer",
   "stats.commits": "commits in production",
@@ -167,6 +168,8 @@ function setLang(lang) {
     if (value !== undefined) el.innerHTML = value;
   });
   document.documentElement.lang = lang;
+  const cv = document.getElementById("cvLink");
+  if (cv) cv.href = lang === "en" ? "assets/CV_FernandoHeredia_ing.pdf" : "assets/CV_FernandoHeredia.pdf";
   document.querySelectorAll(".lang__btn").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.lang === lang);
   });

@@ -5,7 +5,7 @@
   <title>CV Fernando Heredia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cv.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
       <main class="main">
         <section>
           <h2>Perfil</h2>
-          <p class="lead">Desarrollador backend con foco en <strong>PHP/Laravel</strong> y <strong>Node.js/TypeScript</strong>. Trabajo en el sector de juego online: wallets multidivisa, integraciones de pago y microservicios, donde los saldos no pueden duplicarse y los reportes financieros tienen que dar exactos. Experiencia previa integrando APIs, CRMs y automatizaciones con n8n, y conectando sistemas reales (facturación electrónica, medios de pago, routers y relojes biométricos).</p>
+          <p class="lead">Desarrollador backend con foco en <strong>PHP/Laravel</strong> y <strong>Node.js/TypeScript</strong>. Trabajo en juego online: wallets multidivisa, integraciones de pago y microservicios. Antes integré APIs, CRMs y automatizaciones con n8n, y conecté sistemas reales como facturación electrónica y medios de pago.</p>
         </section>
 
         <section>
@@ -40,13 +40,12 @@
             </div>
             <p class="job__place">Valencia, España · plataforma de casino online y gestión de salas de bingo</p>
             <ul class="bullets">
-              <li>Backend principal del casino (Laravel 12): API de jugadores y backoffice, wallets multidivisa, recargas y retiradas, reportes y tiempo real con Reverb.</li>
-              <li>Integración seamless con agregadores y proveedores de juego: wallet idempotente, firma HMAC v2, control de concurrencia y transacciones tardías.</li>
-              <li>Diseño y desarrollo desde cero de microservicios (Node.js, TypeScript, Prisma, Kafka), con webhooks firmados con anti-replay.</li>
-              <li>Reportes financieros y regulatorios para España y Chile, y plataforma de pagos con conciliación bancaria.</li>
-              <li>Calidad: tests con Pest, PHPStan, OpenAPI, CI y Conventional Commits.</li>
+              <li>Backend del casino (Laravel 12): API de jugadores y backoffice, wallets multidivisa, pagos y tiempo real con Reverb.</li>
+              <li>Integración seamless con proveedores de juego: wallet idempotente, firma HMAC y control de concurrencia.</li>
+              <li>Microservicios desde cero con Node.js, TypeScript, Prisma y Kafka, y webhooks firmados.</li>
+              <li>Reportes financieros y regulatorios (España y Chile) y conciliación bancaria.</li>
             </ul>
-            <p class="tech">Laravel · Node.js · TypeScript · Prisma · Kafka · MariaDB · PostgreSQL · Docker · Sentry</p>
+            <p class="tech">Laravel · Node.js · TypeScript · Prisma · Kafka · MariaDB · PostgreSQL · Docker · Pest · PHPStan · CI</p>
           </article>
 
           <article class="job">
@@ -56,9 +55,9 @@
             </div>
             <p class="job__place">Valencia, España · captación de leads, automatización e integraciones</p>
             <ul class="bullets">
-              <li>Integración y mantenimiento de APIs de captación de leads y sincronización de datos entre plataformas externas y sistemas propios.</li>
-              <li>Automatización de procesos de negocio con n8n y conexión con Tipimail, Bitrix y otros CRMs.</li>
-              <li>Refactorización de sistemas internos para escalar productos en crecimiento y banners de cookies con Cookiebot.</li>
+              <li>APIs de captación de leads y sincronización de datos con plataformas externas.</li>
+              <li>Automatización de procesos con n8n e integración con Bitrix, Tipimail y otros CRMs.</li>
+              <li>Refactorización de sistemas internos para escalar productos en crecimiento.</li>
             </ul>
           </article>
 
@@ -69,9 +68,9 @@
             </div>
             <p class="job__place">Mendoza, Argentina · sistemas internos de un proveedor de internet</p>
             <ul class="bullets">
-              <li>Facturación electrónica conectada al Web Service de AFIP y archivos de cobro para medios de pago, con importación de respuestas para conciliar pagos.</li>
-              <li>Cortes de servicio y reducción de velocidad por SSH en routers, y sincronización de colas Mikrotik con la base de datos.</li>
-              <li>Sincronización con relojes biométricos para el control de asistencia y sistema de inventario.</li>
+              <li>Facturación electrónica con AFIP y archivos de cobro para conciliar pagos.</li>
+              <li>Cortes y límites de velocidad por SSH en routers y colas Mikrotik.</li>
+              <li>Relojes biométricos para control de asistencia y sistema de inventario.</li>
             </ul>
           </article>
         </section>
@@ -102,27 +101,27 @@
       <div class="projects">
         <article class="project">
           <h3>RRHH <span>rrhh.fhnano.com</span></h3>
-          <p>Gestión de recursos humanos en equipo, con staging y documentación. Laravel 12, Nuxt 3, MySQL.</p>
+          <p>RRHH en equipo, con staging y docs. Laravel, Nuxt, MySQL.</p>
         </article>
         <article class="project">
           <h3>TicketWise</h3>
-          <p>PWA de tickets de supermercado con OCR local y avisos push. Node.js, React, SQLite.</p>
+          <p>PWA de tickets con OCR local. Node.js, React, SQLite.</p>
         </article>
         <article class="project">
           <h3>Patitas a Casa</h3>
-          <p>Mascotas perdidas y en adopción con mapa y chat en tiempo real. Laravel, Reverb, Nuxt 4.</p>
+          <p>Mascotas perdidas con mapa y chat. Laravel, Reverb, Nuxt.</p>
         </article>
         <article class="project">
           <h3>Mi Biblioteca</h3>
-          <p>Biblioteca personal donde los libros se ordenan arrastrándolos a los estantes. Vue 3, Express, Prisma.</p>
+          <p>Estanterías con arrastrar y soltar. Vue 3, Express, Prisma.</p>
         </article>
         <article class="project">
           <h3>Olivery</h3>
-          <p>Robot de escritorio con ESP32, cara OLED, visión, voz e IA, controlado desde el celular. C++, Python.</p>
+          <p>Robot de escritorio con visión, voz e IA. ESP32, C++, Python.</p>
         </article>
         <article class="project">
           <h3>GymApp</h3>
-          <p>App de entrenamiento y nutrición con rutinas, calorías y evolución del peso. React Native, Expo.</p>
+          <p>Entrenamiento y nutrición. React Native, Expo, SQLite.</p>
         </article>
       </div>
     </section>

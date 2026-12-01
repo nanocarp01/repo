@@ -6,7 +6,7 @@
 
 :root {
   --text: #161a23;
-  --muted: #535b6e;
+  --muted: #3a4152;
   --line: #dfe3ec;
   --accent: #3f5fd6;
   --soft: #f3f5fa;
@@ -16,7 +16,8 @@
 
 html { background: #fff; }
 body {
-  font: 400 8.6pt/1.42 "Inter", system-ui, sans-serif;
+  font: 450 9.1pt/1.58 "Inter", system-ui, sans-serif;
+  letter-spacing: .005em;
   color: var(--text);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -24,13 +25,12 @@ body {
 
 .page {
   width: 210mm;
-  height: 297mm;
-  overflow: hidden;
-  padding: 12mm 13mm 10mm;
+  min-height: 297mm;
+  padding: 10mm 12mm 8mm;
   display: grid;
   grid-template-rows: auto auto auto;
   align-content: start;
-  row-gap: 5mm;
+  row-gap: 6mm;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -48,7 +48,7 @@ strong { font-weight: 600; }
 }
 .head h1 { font-size: 23pt; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .head .role { margin-top: 1.5mm; font: 500 9.5pt "JetBrains Mono", monospace; color: var(--accent); }
-.contact { text-align: right; color: var(--muted); font-size: 8.2pt; line-height: 1.55; }
+.contact { text-align: right; color: var(--muted); font-size: 8.6pt; line-height: 1.55; }
 .contact strong { color: var(--text); font-weight: 500; }
 
 /* Columnas */
@@ -56,9 +56,8 @@ strong { font-weight: 600; }
   display: grid;
   grid-template-columns: 1fr 56mm;
   column-gap: 8mm;
-  min-height: 0;
 }
-.main, .side { display: grid; align-content: start; gap: 4.2mm; }
+.main, .side { display: grid; align-content: start; gap: 6mm; }
 .side {
   background: var(--soft);
   border-radius: 3mm;
@@ -68,49 +67,49 @@ strong { font-weight: 600; }
 }
 
 h2 {
-  font: 600 7.4pt "JetBrains Mono", monospace;
+  font: 700 8pt "JetBrains Mono", monospace;
   text-transform: uppercase;
   letter-spacing: .12em;
   color: var(--accent);
-  margin-bottom: 1.8mm;
+  margin-bottom: 2.5mm;
 }
 
 .lead { color: var(--muted); }
 .lead strong { color: var(--text); }
 
 /* Experiencia */
-.job + .job { margin-top: 3.2mm; padding-top: 3.2mm; border-top: 1px solid var(--line); }
+.job + .job { margin-top: 4.5mm; padding-top: 4.5mm; border-top: 1px solid var(--line); }
 .job__top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-.job h3 { font-size: 9.6pt; font-weight: 700; }
+.job h3 { font-size: 10.2pt; font-weight: 700; }
 .job h3 span { font-weight: 500; color: var(--muted); }
-.job__date { font: 400 7.4pt "JetBrains Mono", monospace; color: var(--muted); white-space: nowrap; }
-.job__place { font-size: 7.8pt; color: var(--muted); margin-bottom: 1mm; }
-.bullets { display: grid; gap: .8mm; }
+.job__date { font: 500 8pt "JetBrains Mono", monospace; color: var(--muted); white-space: nowrap; }
+.job__place { font-size: 8.4pt; color: var(--muted); margin-bottom: 1mm; }
+.bullets { display: grid; gap: 1.5mm; margin-top: 1.5mm; }
 .bullets li { position: relative; padding-left: 3.2mm; }
 .bullets li::before {
   content: ""; position: absolute; left: 0; top: .62em;
   width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--accent);
 }
-.tech { margin-top: 1.2mm; font: 400 7.3pt "JetBrains Mono", monospace; color: var(--muted); }
+.tech { margin-top: 2mm; font: 500 7.9pt "JetBrains Mono", monospace; color: var(--muted); }
 
 /* Proyectos */
-.projects-wrap { border-top: 1px solid var(--line); padding-top: 4mm; }
-.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 6mm; }
-.project h3 { font-size: 9pt; font-weight: 700; }
-.project h3 span { font: 400 7.3pt "JetBrains Mono", monospace; color: var(--accent); margin-left: 1.5mm; }
+.projects-wrap { border-top: 1px solid var(--line); padding-top: 5mm; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 6mm; }
+.project h3 { font-size: 9.6pt; font-weight: 700; }
+.project h3 span { font: 500 7.9pt "JetBrains Mono", monospace; color: var(--accent); margin-left: 1.5mm; }
 .project p { color: var(--muted); }
 
 /* Lateral */
-.side h3 { font-size: 8pt; font-weight: 600; margin-top: 1.4mm; }
+.side h3 { font-size: 8.8pt; font-weight: 600; margin-top: 1.4mm; }
 .side h3:first-of-type { margin-top: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 1mm; margin-top: .8mm; }
 .chips li {
-  font: 400 7.2pt "JetBrains Mono", monospace;
+  font: 500 7.8pt "JetBrains Mono", monospace;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 1.2mm;
   padding: .2mm 1.4mm;
 }
-.side p, .side .plain { color: var(--muted); font-size: 8pt; }
+.side p, .side .plain { color: var(--muted); font-size: 8.8pt; }
 .side .plain li + li { margin-top: 1.2mm; }
 .side .plain strong { color: var(--text); display: block; }

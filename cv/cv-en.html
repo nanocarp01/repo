@@ -5,7 +5,7 @@
   <title>Fernando Heredia Resume</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cv.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
       <main class="main">
         <section>
           <h2>Profile</h2>
-          <p class="lead">Backend developer focused on <strong>PHP/Laravel</strong> and <strong>Node.js/TypeScript</strong>. I work in the online gaming industry: multi-currency wallets, payment integrations and microservices, where balances can't be duplicated and financial reports have to be exact. Previous experience integrating APIs, CRMs and n8n automations, and connecting real-world systems (electronic invoicing, payment providers, routers and biometric clocks).</p>
+          <p class="lead">Backend developer focused on <strong>PHP/Laravel</strong> and <strong>Node.js/TypeScript</strong>. I work in online gaming: multi-currency wallets, payment integrations and microservices. Previously I integrated APIs, CRMs and n8n automations, and connected real-world systems such as e-invoicing and payment providers.</p>
         </section>
 
         <section>
@@ -40,13 +40,12 @@
             </div>
             <p class="job__place">Valencia, Spain · online casino platform and bingo hall management</p>
             <ul class="bullets">
-              <li>Core casino backend (Laravel 12): player and back-office API, multi-currency wallets, deposits and withdrawals, reports and real-time updates with Reverb.</li>
-              <li>Seamless integration with game aggregators and providers: idempotent wallet, HMAC v2 signing, concurrency control and late transactions.</li>
-              <li>Designing and building microservices from scratch (Node.js, TypeScript, Prisma, Kafka), with signed webhooks and anti-replay protection.</li>
-              <li>Financial and regulatory reports for Spain and Chile, and a payments platform with bank reconciliation.</li>
-              <li>Quality: Pest tests, PHPStan, OpenAPI, CI and Conventional Commits.</li>
+              <li>Casino backend (Laravel 12): player and back-office API, multi-currency wallets, payments and real-time with Reverb.</li>
+              <li>Seamless integration with game providers: idempotent wallet, HMAC signing and concurrency control.</li>
+              <li>Microservices from scratch with Node.js, TypeScript, Prisma and Kafka, plus signed webhooks.</li>
+              <li>Financial and regulatory reports (Spain and Chile) and bank reconciliation.</li>
             </ul>
-            <p class="tech">Laravel · Node.js · TypeScript · Prisma · Kafka · MariaDB · PostgreSQL · Docker · Sentry</p>
+            <p class="tech">Laravel · Node.js · TypeScript · Prisma · Kafka · MariaDB · PostgreSQL · Docker · Pest · PHPStan · CI</p>
           </article>
 
           <article class="job">
@@ -56,9 +55,9 @@
             </div>
             <p class="job__place">Valencia, Spain · lead generation, automation and integrations</p>
             <ul class="bullets">
-              <li>Integrated and maintained lead-generation APIs and data sync between external platforms and in-house systems.</li>
-              <li>Business process automation with n8n and integrations with Tipimail, Bitrix and other CRMs.</li>
-              <li>Refactored internal systems to scale growing products, and implemented cookie banners with Cookiebot.</li>
+              <li>Lead-generation APIs and data sync with external platforms.</li>
+              <li>Process automation with n8n and integrations with Bitrix, Tipimail and other CRMs.</li>
+              <li>Refactored internal systems to scale growing products.</li>
             </ul>
           </article>
 
@@ -69,9 +68,9 @@
             </div>
             <p class="job__place">Mendoza, Argentina · internal systems for an internet service provider</p>
             <ul class="bullets">
-              <li>Electronic invoicing connected to the AFIP (tax authority) Web Service, and payment files for payment providers, importing their responses to reconcile payments.</li>
-              <li>Service suspension and bandwidth throttling over SSH on routers, and Mikrotik queue sync with the database.</li>
-              <li>Biometric clock sync for staff attendance, and an inventory system.</li>
+              <li>E-invoicing with AFIP (tax authority) and payment files to reconcile payments.</li>
+              <li>Service cuts and bandwidth limits over SSH on routers and Mikrotik queues.</li>
+              <li>Biometric clocks for staff attendance, and an inventory system.</li>
             </ul>
           </article>
         </section>
@@ -102,27 +101,27 @@
       <div class="projects">
         <article class="project">
           <h3>HR Manager <span>rrhh.fhnano.com</span></h3>
-          <p>Team-built HR management system with staging and documentation. Laravel 12, Nuxt 3, MySQL.</p>
+          <p>Team-built HR app with staging and docs. Laravel, Nuxt, MySQL.</p>
         </article>
         <article class="project">
           <h3>TicketWise</h3>
-          <p>Supermarket receipt PWA with local OCR and push alerts. Node.js, React, SQLite.</p>
+          <p>Receipt PWA with local OCR. Node.js, React, SQLite.</p>
         </article>
         <article class="project">
           <h3>Patitas a Casa</h3>
-          <p>Lost and adoptable pets with a map and real-time chat. Laravel, Reverb, Nuxt 4.</p>
+          <p>Lost pets with a map and chat. Laravel, Reverb, Nuxt.</p>
         </article>
         <article class="project">
           <h3>My Library</h3>
-          <p>Personal library where books are sorted by dragging them onto shelves. Vue 3, Express, Prisma.</p>
+          <p>Drag-and-drop bookshelves. Vue 3, Express, Prisma.</p>
         </article>
         <article class="project">
           <h3>Olivery</h3>
-          <p>Desktop robot with an ESP32, OLED face, vision, voice and AI, controlled from the phone. C++, Python.</p>
+          <p>Desktop robot with vision, voice and AI. ESP32, C++, Python.</p>
         </article>
         <article class="project">
           <h3>GymApp</h3>
-          <p>Training and nutrition app with routines, calories and weight tracking. React Native, Expo.</p>
+          <p>Training and nutrition. React Native, Expo, SQLite.</p>
         </article>
       </div>
     </section>

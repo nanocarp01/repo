@@ -243,8 +243,9 @@
             <div class="project__body">
               <span class="project__kind" data-i18n="projects.2.kind">Full stack · API REST</span>
               <h3><span data-i18n="projects.2.t">RRHH</span> <span class="arrow" aria-hidden="true">↗</span></h3>
-              <p data-i18n="projects.2.d">Sistema de gestión de recursos humanos: API REST con autenticación por tokens y panel web. Desplegado en mi servidor casero y publicado con Cloudflare Tunnel.</p>
+              <p data-i18n="projects.2.d">Sistema de gestión de recursos humanos: API REST con autenticación por tokens y panel web. Lo desarrollo en equipo con ramas y pull requests revisados, y tiene un entorno de staging donde se prueba cada rama antes de pasar a producción. Desplegado en mi servidor casero y publicado con Cloudflare Tunnel.</p>
               <span class="project__live"><span class="dot"></span>rrhh.fhnano.com</span>
+              <span class="project__live" data-i18n="projects.2.docs">Documentación en docs-rrhh.fhnano.com</span>
               <ul class="tags"><li>Laravel 12</li><li>Sanctum</li><li>Nuxt 3</li><li>Tailwind</li><li>MySQL</li><li>Nginx</li><li>Docker</li></ul>
             </div>
           </a>
@@ -305,17 +306,20 @@
 
             <h3 class="homelab__sub" data-i18n="homelab.now">Cómo está hoy</h3>
             <ul class="bullets">
-              <li data-i18n="homelab.c1"><strong>RRHH</strong>: 7 contenedores (API Laravel, colas, tareas programadas, WebSockets con Reverb, front en Nuxt, nginx y MySQL).</li>
+              <li data-i18n="homelab.c1"><strong>RRHH</strong>: 8 contenedores (API Laravel, colas, tareas programadas, WebSockets con Reverb, front en Nuxt, nginx, MySQL y el sitio de documentación).</li>
+              <li data-i18n="homelab.c5"><strong>Staging de RRHH</strong>: una copia aislada de producción donde mi compañero y yo desplegamos ramas para probarlas, con un script que deja registro de cada despliegue y no puede tocar producción.</li>
               <li data-i18n="homelab.c2"><strong>TicketWise</strong>: un único contenedor con la API en Node, la PWA, SQLite y el OCR con Tesseract.</li>
               <li data-i18n="homelab.c3">Docker arranca con el equipo sin iniciar sesión, y los contenedores se reinician solos y tienen healthchecks.</li>
-              <li data-i18n="homelab.c4">Actualizaciones de seguridad automáticas del sistema y versiones de imágenes fijadas.</li>
+              <li data-i18n="homelab.c6"><strong>Monitorización</strong>: VictoriaMetrics y Grafana con métricas del equipo y de cada contenedor, logs centralizados con Loki y Alloy, y alertas por email (disco, RAM, temperatura, contenedores caídos).</li>
+              <li data-i18n="homelab.c7"><strong>Backups automáticos</strong> cada noche de las bases de datos, archivos y configuración, con copias en el servidor y otra cifrada fuera, en Google Drive, con rclone.</li>
+              <li data-i18n="homelab.c8"><strong>n8n</strong> para automatizaciones, con su propia base PostgreSQL.</li>
+              <li data-i18n="homelab.c4">Los paneles internos (Grafana, n8n, staging) están protegidos con Cloudflare Access; SSH solo con claves; actualizaciones de seguridad automáticas y versiones de imágenes fijadas.</li>
             </ul>
 
             <h3 class="homelab__sub" data-i18n="homelab.next">Lo próximo que quiero aprender</h3>
             <ul class="bullets">
-              <li data-i18n="homelab.n1">Reforzar la seguridad del servidor: acceso SSH solo con claves, firewall y Fail2ban.</li>
-              <li data-i18n="homelab.n2">Backups automáticos de las bases de datos.</li>
-              <li data-i18n="homelab.n3">Monitoreo del servidor con Prometheus y Grafana.</li>
+              <li data-i18n="homelab.n1">Seguir reforzando la seguridad: Fail2ban y revisar las reglas del firewall.</li>
+              <li data-i18n="homelab.n3">Crear automatizaciones con n8n conectadas a mis proyectos.</li>
               <li data-i18n="homelab.n4">Despliegue automático con CI/CD al hacer push.</li>
             </ul>
           </div>

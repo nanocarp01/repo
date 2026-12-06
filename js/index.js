@@ -88,15 +88,22 @@ const EN = {
   "homelab.p3": "A single <strong>cloudflared</strong> container serves every project through a shared Docker network. Only each project's entry service (nginx or the frontend) joins that network; databases and internal services stay isolated on the project's private network.",
   "homelab.now": "Where it stands today",
   "homelab.c1": "<strong>HR Manager</strong>: 8 containers (Laravel API, queues, scheduled tasks, WebSockets with Reverb, Nuxt frontend, nginx, MySQL and the documentation site).",
-  "homelab.c5": "<strong>HR Manager staging</strong>: an isolated copy of production where my teammate and I deploy branches to test them, through a script that logs every deployment and cannot touch production.",
+  "homelab.c5": "<strong>HR Manager staging</strong>: an isolated copy of production where my teammate and I deploy branches to test them. Only code that already deployed cleanly to staging can reach production, always with a backup first and numbered versions to roll back if something breaks.",
+  "homelab.c9": "<strong>My own admin panel</strong> (Laravel 12, Nuxt 4 and a dependency-free Python agent that is the only path to Docker): one-click staging and production deployments with live output, per-user and per-environment permissions, a full audit log, read-only database queries, email alerts for deployments, backups and security, mandatory 2FA, and installable as a PWA.",
   "homelab.c2": "<strong>TicketWise</strong>: a single container with the Node API, the PWA, SQLite and Tesseract OCR.",
   "homelab.c3": "Docker starts with the machine without logging in, and containers restart on their own and have healthchecks.",
   "homelab.c6": "<strong>Monitoring</strong>: VictoriaMetrics and Grafana with host and per-container metrics, centralized logs with Loki and Alloy, and email alerts (disk, RAM, temperature, containers down).",
-  "homelab.c7": "<strong>Automated nightly backups</strong> of databases, files and configuration, kept on the server plus an encrypted off-site copy on Google Drive using rclone.",
+  "homelab.c7": "<strong>Automated nightly backups</strong> of databases, files and configuration, kept on the server plus an encrypted off-site copy on Google Drive using rclone. Unchanged data isn't uploaded again, and an email alert goes out if a backup fails or isn't uploaded.",
   "homelab.c8": "<strong>n8n</strong> for automations, with its own PostgreSQL database.",
-  "homelab.c4": "Internal dashboards (Grafana, n8n, staging) are protected with Cloudflare Access; key-only SSH; automatic OS security updates and pinned image versions.",
+  "homelab.c4": "Internal dashboards (Grafana, n8n, staging and the admin panel) are protected with Cloudflare Access, and the panel also with 2FA; key-only SSH with per-user tunnel limits; a reviewed firewall; automatic OS security updates and pinned image versions.",
   "homelab.next": "What I want to learn next",
-  "homelab.n1": "Keep hardening the server: Fail2ban and reviewing the firewall rules.",
+  "homelab.n1": "Keep hardening the server with Fail2ban.",
+  "homelab.panel.title": "Inside the admin panel",
+  "homelab.panel.note": "Screenshots of the real panel with sample data: users, emails, commits and logs are made up.",
+  "homelab.shot1": "Production deployment: what changes, new migrations and whether that exact code was already tested in staging",
+  "homelab.shot2": "Dashboard: host metrics, containers and the Cloudflare tunnel",
+  "homelab.shot3": "Per-user and per-environment permissions, and who can deploy over SSH",
+  "homelab.shot4": "Read-only access to the project databases",
   "homelab.n3": "Building n8n automations connected to my projects.",
   "homelab.n4": "Automatic deployment with CI/CD on push.",
   "homelab.f1.t": "Visitor",
@@ -286,3 +293,18 @@ form.addEventListener("submit", async (e) => {
     button.innerHTML = label;
   }
 });
+
+// ---------- Capturas del panel: ampliar en un <dialog> ----------
+const lightbox = document.getElementById("lightbox");
+if (lightbox && typeof lightbox.showModal === "function") {
+  const big = lightbox.querySelector("img");
+  document.querySelectorAll(".shot__btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      big.src = btn.dataset.full;
+      big.alt = btn.querySelector("img").alt;
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector(".lightbox__close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+}

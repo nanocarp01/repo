@@ -308,18 +308,19 @@
             <h3 class="homelab__sub" data-i18n="homelab.now">Cómo está hoy</h3>
             <ul class="bullets">
               <li data-i18n="homelab.c1"><strong>RRHH</strong>: 8 contenedores (API Laravel, colas, tareas programadas, WebSockets con Reverb, front en Nuxt, nginx, MySQL y el sitio de documentación).</li>
-              <li data-i18n="homelab.c5"><strong>Staging de RRHH</strong>: una copia aislada de producción donde mi compañero y yo desplegamos ramas para probarlas, con un script que deja registro de cada despliegue y no puede tocar producción.</li>
+              <li data-i18n="homelab.c5"><strong>Staging de RRHH</strong>: una copia aislada de producción donde mi compañero y yo desplegamos ramas para probarlas. A producción solo llega código que ya pasó bien por staging, siempre con backup previo y con versiones numeradas para volver atrás si algo falla.</li>
+              <li data-i18n="homelab.c9"><strong>Panel de administración propio</strong> (Laravel 12, Nuxt 4 y un agente en Python sin dependencias que es la única vía hacia Docker): despliegues de staging y producción con un botón y la salida en directo, permisos por usuario y entorno, auditoría de todo, consultas de solo lectura a las bases de datos, avisos por email de despliegues, backups y seguridad, 2FA obligatorio e instalable como PWA.</li>
               <li data-i18n="homelab.c2"><strong>TicketWise</strong>: un único contenedor con la API en Node, la PWA, SQLite y el OCR con Tesseract.</li>
               <li data-i18n="homelab.c3">Docker arranca con el equipo sin iniciar sesión, y los contenedores se reinician solos y tienen healthchecks.</li>
               <li data-i18n="homelab.c6"><strong>Monitorización</strong>: VictoriaMetrics y Grafana con métricas del equipo y de cada contenedor, logs centralizados con Loki y Alloy, y alertas por email (disco, RAM, temperatura, contenedores caídos).</li>
-              <li data-i18n="homelab.c7"><strong>Backups automáticos</strong> cada noche de las bases de datos, archivos y configuración, con copias en el servidor y otra cifrada fuera, en Google Drive, con rclone.</li>
+              <li data-i18n="homelab.c7"><strong>Backups automáticos</strong> cada noche de las bases de datos, archivos y configuración, con copias en el servidor y otra cifrada fuera, en Google Drive, con rclone. Si los datos no cambiaron no se vuelven a subir, y si un backup falla o no se sube llega un aviso por email.</li>
               <li data-i18n="homelab.c8"><strong>n8n</strong> para automatizaciones, con su propia base PostgreSQL.</li>
-              <li data-i18n="homelab.c4">Los paneles internos (Grafana, n8n, staging) están protegidos con Cloudflare Access; SSH solo con claves; actualizaciones de seguridad automáticas y versiones de imágenes fijadas.</li>
+              <li data-i18n="homelab.c4">Los paneles internos (Grafana, n8n, staging y el panel de administración) están protegidos con Cloudflare Access, y el panel además con 2FA; SSH solo con claves y túneles limitados por usuario; firewall revisado; actualizaciones de seguridad automáticas y versiones de imágenes fijadas.</li>
             </ul>
 
             <h3 class="homelab__sub" data-i18n="homelab.next">Lo próximo que quiero aprender</h3>
             <ul class="bullets">
-              <li data-i18n="homelab.n1">Seguir reforzando la seguridad: Fail2ban y revisar las reglas del firewall.</li>
+              <li data-i18n="homelab.n1">Seguir reforzando la seguridad con Fail2ban.</li>
               <li data-i18n="homelab.n3">Crear automatizaciones con n8n conectadas a mis proyectos.</li>
               <li data-i18n="homelab.n4">Despliegue automático con CI/CD al hacer push.</li>
             </ul>
@@ -348,8 +349,44 @@
             </li>
           </ol>
         </div>
+
+        <div class="panel-shots reveal">
+          <h3 class="homelab__sub" data-i18n="homelab.panel.title">El panel de administración, por dentro</h3>
+          <p class="panel-shots__note" data-i18n="homelab.panel.note">Capturas del panel real con datos de ejemplo: los usuarios, emails, commits y registros son inventados.</p>
+          <div class="panel-shots__grid">
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-full="projects/panel-despliegues.webp" aria-label="Ampliar captura">
+                <img src="projects/panel-despliegues.webp" alt="Despliegue a producción: qué cambia, migraciones nuevas y si ese código ya se probó en staging" width="1600" height="1111" loading="lazy" decoding="async">
+              </button>
+              <figcaption data-i18n="homelab.shot1">Despliegue a producción: qué cambia, migraciones nuevas y si ese código ya se probó en staging</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-full="projects/panel-dashboard.webp" aria-label="Ampliar captura">
+                <img src="projects/panel-dashboard.webp" alt="Dashboard: métricas del equipo, contenedores y túnel de Cloudflare" width="1600" height="1000" loading="lazy" decoding="async">
+              </button>
+              <figcaption data-i18n="homelab.shot2">Dashboard: métricas del equipo, contenedores y túnel de Cloudflare</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-full="projects/panel-permisos.webp" aria-label="Ampliar captura">
+                <img src="projects/panel-permisos.webp" alt="Permisos por usuario y entorno, y quién puede desplegar por SSH" width="1600" height="1000" loading="lazy" decoding="async">
+              </button>
+              <figcaption data-i18n="homelab.shot3">Permisos por usuario y entorno, y quién puede desplegar por SSH</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-full="projects/panel-base-de-datos.webp" aria-label="Ampliar captura">
+                <img src="projects/panel-base-de-datos.webp" alt="Consulta de las bases de datos en solo lectura" width="1600" height="1000" loading="lazy" decoding="async">
+              </button>
+              <figcaption data-i18n="homelab.shot4">Consulta de las bases de datos en solo lectura</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Captura ampliada">
+      <button type="button" class="lightbox__close" aria-label="Cerrar">×</button>
+      <img alt="">
+    </dialog>
 
     <!-- CONTACT -->
     <section id="contact" class="section">

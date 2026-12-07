@@ -240,16 +240,29 @@
             </div>
           </article>
 
-          <a class="project reveal" href="https://rrhh.fhnano.com" target="_blank" rel="noopener noreferrer">
+          <article class="project reveal">
+            <button type="button" class="project__img project__shots" data-gallery="gallery-rrhh">
+              <img src="projects/rrhh-dashboard.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="project__shots-badge" data-i18n="projects.2.shots">Ver 8 capturas</span>
+            </button>
             <div class="project__body">
               <span class="project__kind" data-i18n="projects.2.kind">Full stack · API REST</span>
-              <h3><span data-i18n="projects.2.t">RRHH</span> <span class="arrow" aria-hidden="true">↗</span></h3>
+              <h3 data-i18n="projects.2.t">RRHH</h3>
               <p data-i18n="projects.2.d">Sistema de gestión de recursos humanos: API REST con autenticación por tokens y panel web. Lo desarrollo en equipo con ramas y pull requests revisados, y tiene un entorno de staging donde se prueba cada rama antes de pasar a producción. Desplegado en mi servidor casero y publicado con Cloudflare Tunnel.</p>
-              <span class="project__live"><span class="dot"></span>rrhh.fhnano.com</span>
-              <span class="project__live" data-i18n="projects.2.docs">Documentación en docs-rrhh.fhnano.com</span>
               <ul class="tags"><li>Laravel 12</li><li>Sanctum</li><li>Nuxt 3</li><li>Tailwind</li><li>MySQL</li><li>Nginx</li><li>Docker</li></ul>
             </div>
-          </a>
+            <!-- Capturas de la demo (datos inventados). Cada <li>: imagen y pie de foto traducible. -->
+            <ul class="gallery-src" id="gallery-rrhh" hidden>
+              <li data-src="projects/rrhh-dashboard.webp" data-i18n="projects.2.g1">Dashboard: vacaciones, horas del mes, cumpleaños, comunicados y documentos de un vistazo</li>
+              <li data-src="projects/rrhh-solicitudes.webp" data-i18n="projects.2.g2">Solicitudes: RRHH aprueba o rechaza vacaciones, teletrabajo y correcciones de fichaje</li>
+              <li data-src="projects/rrhh-vacaciones.webp" data-i18n="projects.2.g3">Vacaciones y ausencias: calendario anual, días disponibles y estado de cada solicitud</li>
+              <li data-src="projects/rrhh-teletrabajo.webp" data-i18n="projects.2.g4">Teletrabajo: el empleado elige los días y RRHH los aprueba</li>
+              <li data-src="projects/rrhh-reportes.webp" data-i18n="projects.2.g5">Fichajes: horas de cada día por empleado y cumplimiento del mes</li>
+              <li data-src="projects/rrhh-comunicados.webp" data-i18n="projects.2.g6">Comunicados para toda la empresa o por equipo, con prioridad</li>
+              <li data-src="projects/rrhh-documentos.webp" data-i18n="projects.2.g7">Documentos: nóminas, certificados médicos y comprobantes de cada empleado</li>
+              <li data-src="projects/rrhh-movil.webp" data-i18n="projects.2.g8">Versión móvil</li>
+            </ul>
+          </article>
 
           <article class="project reveal">
             <div class="project__body">
@@ -260,6 +273,16 @@
               <ul class="tags"><li>Node.js</li><li>Express</li><li>React</li><li>Vite</li><li>SQLite</li><li>Tesseract OCR</li><li>Web Push</li><li>Docker</li></ul>
             </div>
           </article>
+
+          <a class="project reveal" href="https://tonica.fhnano.com" target="_blank" rel="noopener noreferrer">
+            <div class="project__body">
+              <span class="project__kind" data-i18n="projects.7.kind">Front end · PWA · Audio</span>
+              <h3>Tónica <span class="arrow" aria-hidden="true">↗</span></h3>
+              <p data-i18n="projects.7.d">App para aprender guitarra, bajo y piano: mástil y teclado interactivos, acordes, escalas, ejercicios de técnica con metrónomo y entrenamiento del oído. Tiene afinador por micrófono, reconoce acordes en vivo, se puede tocar con un teclado MIDI y funciona sin conexión. Todo se guarda en el dispositivo.</p>
+              <span class="project__live"><span class="dot"></span>tonica.fhnano.com</span>
+              <ul class="tags"><li>Vue 3</li><li>TypeScript</li><li>Pinia</li><li>Web Audio</li><li>Web MIDI</li><li>Dexie</li><li>PWA</li><li>Docker</li></ul>
+            </div>
+          </a>
 
           <article class="project reveal">
             <div class="project__body">
@@ -278,15 +301,6 @@
               <ul class="tags"><li>ESP32</li><li>C++</li><li>Python</li><li>Visión artificial</li><li>PWA</li><li>Cloudflare Tunnel</li></ul>
             </div>
           </article>
-
-          <article class="project reveal">
-            <div class="project__body">
-              <span class="project__kind" data-i18n="projects.5.kind">App móvil</span>
-              <h3>GymApp</h3>
-              <p data-i18n="projects.5.d">App de entrenamiento y nutrición: rutinas, registro de entrenamientos, seguimiento de calorías y un dashboard con la evolución del peso y del progreso.</p>
-              <ul class="tags"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>NativeWind</li><li>SQLite</li></ul>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -302,8 +316,8 @@
         <div class="homelab">
           <div class="homelab__text reveal">
             <p data-i18n="homelab.p1">Estoy aprendiendo a administrar un servidor propio. Reciclé una notebook vieja (Dell Vostro con Ryzen 5 3450U, 16 GB de RAM y dos discos SSD), le instalé <strong>Ubuntu 24.04 LTS</strong> y ahí despliego mis proyectos personales con <strong>Docker Compose</strong>.</p>
-            <p data-i18n="homelab.p2">Para que se puedan ver fuera de la red local uso <strong>Cloudflare Tunnel</strong> con <strong>dominio propio</strong>: el tráfico entra por Cloudflare y llega al servidor sin abrir puertos en el router. Cada proyecto tiene su propio subdominio, como <strong>rrhh.fhnano.com</strong> o <strong>tickets.fhnano.com</strong>.</p>
-            <p data-i18n="homelab.p3">Un solo contenedor <strong>cloudflared</strong> atiende a todos los proyectos a través de una red Docker compartida. A esa red solo se conecta el servicio de entrada de cada proyecto (nginx o el front); las bases de datos y los servicios internos quedan aislados en la red privada del proyecto.</p>
+            <p data-i18n="homelab.p2">Para que se puedan ver fuera de la red local uso <strong>Cloudflare Tunnel</strong> con <strong>dominio propio</strong>: el tráfico entra por Cloudflare y llega al servidor sin abrir puertos en el router. Cada proyecto tiene su propio subdominio, como <strong>tonica.fhnano.com</strong> o <strong>tickets.fhnano.com</strong>.</p>
+            <p data-i18n="homelab.p3">Un solo contenedor <strong>cloudflared</strong> atiende a casi todos los proyectos a través de una red Docker compartida (TicketWise y Tónica tienen su propio túnel). A esa red solo se conecta el servicio de entrada de cada proyecto (nginx o el front); las bases de datos y los servicios internos quedan aislados en la red privada del proyecto.</p>
 
             <h3 class="homelab__sub" data-i18n="homelab.now">Cómo está hoy</h3>
             <ul class="bullets">
@@ -311,6 +325,7 @@
               <li data-i18n="homelab.c5"><strong>Staging de RRHH</strong>: una copia aislada de producción donde mi compañero y yo desplegamos ramas para probarlas. A producción solo llega código que ya pasó bien por staging, siempre con backup previo y con versiones numeradas para volver atrás si algo falla.</li>
               <li data-i18n="homelab.c9"><strong>Panel de administración propio</strong> (Laravel 12, Nuxt 4 y un agente en Python sin dependencias que es la única vía hacia Docker): despliegues de staging y producción con un botón y la salida en directo, permisos por usuario y entorno, auditoría de todo, consultas de solo lectura a las bases de datos, avisos por email de despliegues, backups y seguridad, 2FA obligatorio e instalable como PWA.</li>
               <li data-i18n="homelab.c2"><strong>TicketWise</strong>: un único contenedor con la API en Node, la PWA, SQLite y el OCR con Tesseract.</li>
+              <li data-i18n="homelab.c10"><strong>Tónica</strong>: un contenedor nginx que sirve la PWA, con su propio túnel de Cloudflare.</li>
               <li data-i18n="homelab.c3">Docker arranca con el equipo sin iniciar sesión, y los contenedores se reinician solos y tienen healthchecks.</li>
               <li data-i18n="homelab.c6"><strong>Monitorización</strong>: VictoriaMetrics y Grafana con métricas del equipo y de cada contenedor, logs centralizados con Loki y Alloy, y alertas por email (disco, RAM, temperatura, contenedores caídos).</li>
               <li data-i18n="homelab.c7"><strong>Backups automáticos</strong> cada noche de las bases de datos, archivos y configuración, con copias en el servidor y otra cifrada fuera, en Google Drive, con rclone. Si los datos no cambiaron no se vuelven a subir, y si un backup falla o no se sube llega un aviso por email.</li>
@@ -383,9 +398,17 @@
       </div>
     </section>
 
-    <dialog class="lightbox" id="lightbox" aria-label="Captura ampliada">
+    <dialog class="lightbox" id="lightbox" aria-label="Capturas">
       <button type="button" class="lightbox__close" aria-label="Cerrar">×</button>
-      <img alt="">
+      <figure class="lightbox__fig">
+        <div class="lightbox__stage"><img alt=""></div>
+        <figcaption class="lightbox__bar">
+          <button type="button" class="lightbox__nav" data-step="-1" aria-label="Anterior">‹</button>
+          <span class="lightbox__caption"></span>
+          <span class="lightbox__count" aria-live="polite"></span>
+          <button type="button" class="lightbox__nav" data-step="1" aria-label="Siguiente">›</button>
+        </figcaption>
+      </figure>
     </dialog>
 
     <!-- CONTACT -->

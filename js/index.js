@@ -70,7 +70,17 @@ const EN = {
   "projects.2.kind": "Full stack · REST API",
   "projects.2.t": "HR Manager",
   "projects.2.d": "Human resources management system: REST API with token authentication and a web dashboard. I build it as part of a team using branches and reviewed pull requests, and it has a staging environment where every branch is tested before reaching production. Deployed on my home server and published through Cloudflare Tunnel.",
-  "projects.2.docs": "Documentation at docs-rrhh.fhnano.com",
+  "projects.2.shots": "View 8 screenshots",
+  "projects.2.g1": "Dashboard: time off, monthly hours, birthdays, announcements and documents at a glance",
+  "projects.2.g2": "Requests: HR approves or rejects time off, remote work and clock-in corrections",
+  "projects.2.g3": "Time off and absences: yearly calendar, days left and the status of each request",
+  "projects.2.g4": "Remote work: employees pick their days and HR approves them",
+  "projects.2.g5": "Time tracking: daily hours per employee and monthly compliance",
+  "projects.2.g6": "Announcements to the whole company or to a team, with priority levels",
+  "projects.2.g7": "Documents: payslips, medical certificates and receipts for each employee",
+  "projects.2.g8": "Mobile version",
+  "projects.7.kind": "Front end · PWA · Audio",
+  "projects.7.d": "App to learn guitar, bass and piano: interactive fretboard and keyboard, chords, scales, technique exercises with a metronome and ear training. It has a microphone tuner, recognizes chords live, can be played with a MIDI keyboard and works offline. Everything is stored on the device.",
   "projects.6.kind": "Full stack · PWA · OCR",
   "projects.6.d": "PWA to scan supermarket receipts (photo or PDF) and track shared spending as a couple. Receipts are read with local OCR, no external services, and it has reports by category and store, price history, a monthly budget with push alerts and sync between devices. Runs on my home server.",
   "projects.6.note": "Not on GitHub yet",
@@ -79,18 +89,17 @@ const EN = {
   "projects.3.d": "Personal library shown as a room with bookcases and work tables, where books are organized by dragging and dropping their spines onto the shelves.",
   "projects.4.kind": "Hardware · AI",
   "projects.4.d": "Desktop robot with a personality: an ESP32 with an OLED face and a PC acting as its brain (camera vision, voice and AI). Controlled from the phone with its own app, and it sings 8-bit songs.",
-  "projects.5.kind": "Mobile app",
-  "projects.5.d": "Training and nutrition app: routines, workout logging, calorie tracking and a dashboard showing weight and progress over time.",
 
   "homelab.title": "My home server",
   "homelab.p1": "I'm learning to run my own server. I repurposed an old laptop (a Dell Vostro with a Ryzen 5, 16 GB of RAM and two SSDs), installed <strong>Ubuntu 24.04 LTS</strong> on it, and deploy my side projects there with <strong>Docker Compose</strong>.",
-  "homelab.p2": "To make them reachable outside my local network I use <strong>Cloudflare Tunnel</strong> with <strong>my own domain</strong>: traffic comes in through Cloudflare and reaches the server without opening any ports on the router. Each project gets its own subdomain, such as <strong>rrhh.fhnano.com</strong> or <strong>tickets.fhnano.com</strong>.",
-  "homelab.p3": "A single <strong>cloudflared</strong> container serves every project through a shared Docker network. Only each project's entry service (nginx or the frontend) joins that network; databases and internal services stay isolated on the project's private network.",
+  "homelab.p2": "To make them reachable outside my local network I use <strong>Cloudflare Tunnel</strong> with <strong>my own domain</strong>: traffic comes in through Cloudflare and reaches the server without opening any ports on the router. Each project gets its own subdomain, such as <strong>tonica.fhnano.com</strong> or <strong>tickets.fhnano.com</strong>.",
+  "homelab.p3": "A single <strong>cloudflared</strong> container serves almost every project through a shared Docker network (TicketWise and Tónica have their own tunnel). Only each project's entry service (nginx or the frontend) joins that network; databases and internal services stay isolated on the project's private network.",
   "homelab.now": "Where it stands today",
   "homelab.c1": "<strong>HR Manager</strong>: 8 containers (Laravel API, queues, scheduled tasks, WebSockets with Reverb, Nuxt frontend, nginx, MySQL and the documentation site).",
   "homelab.c5": "<strong>HR Manager staging</strong>: an isolated copy of production where my teammate and I deploy branches to test them. Only code that already deployed cleanly to staging can reach production, always with a backup first and numbered versions to roll back if something breaks.",
   "homelab.c9": "<strong>My own admin panel</strong> (Laravel 12, Nuxt 4 and a dependency-free Python agent that is the only path to Docker): one-click staging and production deployments with live output, per-user and per-environment permissions, a full audit log, read-only database queries, email alerts for deployments, backups and security, mandatory 2FA, and installable as a PWA.",
   "homelab.c2": "<strong>TicketWise</strong>: a single container with the Node API, the PWA, SQLite and Tesseract OCR.",
+  "homelab.c10": "<strong>Tónica</strong>: an nginx container serving the PWA, with its own Cloudflare tunnel.",
   "homelab.c3": "Docker starts with the machine without logging in, and containers restart on their own and have healthchecks.",
   "homelab.c6": "<strong>Monitoring</strong>: VictoriaMetrics and Grafana with host and per-container metrics, centralized logs with Loki and Alloy, and email alerts (disk, RAM, temperature, containers down).",
   "homelab.c7": "<strong>Automated nightly backups</strong> of databases, files and configuration, kept on the server plus an encrypted off-site copy on Google Drive using rclone. Unchanged data isn't uploaded again, and an email alert goes out if a backup fails or isn't uploaded.",
@@ -294,17 +303,65 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
-// ---------- Capturas del panel: ampliar en un <dialog> ----------
+// ---------- Galería de capturas en un <dialog> (panel y proyectos) ----------
+// Cada ítem: { src, caption: nodo cuyo texto se lee al mostrarlo (así respeta el idioma activo) }.
 const lightbox = document.getElementById("lightbox");
 if (lightbox && typeof lightbox.showModal === "function") {
   const big = lightbox.querySelector("img");
-  document.querySelectorAll(".shot__btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      big.src = btn.dataset.full;
-      big.alt = btn.querySelector("img").alt;
-      lightbox.showModal();
-    });
+  const caption = lightbox.querySelector(".lightbox__caption");
+  const count = lightbox.querySelector(".lightbox__count");
+  const navs = lightbox.querySelectorAll(".lightbox__nav");
+  let items = [];
+  let index = 0;
+
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const item = items[index];
+    big.src = item.src;
+    big.alt = item.caption.textContent.trim();
+    caption.textContent = big.alt;
+    count.textContent = `${index + 1} / ${items.length}`;
+  };
+  const open = (list, i) => {
+    items = list;
+    navs.forEach((b) => { b.hidden = list.length < 2; });
+    count.hidden = list.length < 2;
+    show(i);
+    lightbox.showModal();
+  };
+
+  // Capturas del panel: la galería son las 4 miniaturas de la sección.
+  const panelBtns = [...document.querySelectorAll(".shot__btn")];
+  const panelItems = panelBtns.map((btn) => ({
+    src: btn.dataset.full,
+    caption: btn.closest(".shot").querySelector("figcaption"),
+  }));
+  panelBtns.forEach((btn, i) => btn.addEventListener("click", () => open(panelItems, i)));
+
+  // Proyectos: el botón apunta a una lista oculta <ul id="..."> con las imágenes y pies de foto.
+  document.querySelectorAll("[data-gallery]").forEach((btn) => {
+    const list = document.getElementById(btn.dataset.gallery);
+    if (!list) return;
+    const projectItems = [...list.querySelectorAll("li")].map((li) => ({ src: li.dataset.src, caption: li }));
+    btn.addEventListener("click", () => open(projectItems, 0));
   });
+
+  navs.forEach((b) => b.addEventListener("click", () => show(index + Number(b.dataset.step))));
   lightbox.querySelector(".lightbox__close").addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener("keydown", (e) => {
+    if (items.length < 2) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+  });
+
+  // Deslizar con el dedo en móvil.
+  let touchX = null;
+  lightbox.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener("touchend", (e) => {
+    if (touchX === null || items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+  });
 }

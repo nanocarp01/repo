@@ -321,7 +321,7 @@
 
             <h3 class="homelab__sub" data-i18n="homelab.now">Cómo está hoy</h3>
             <ul class="bullets">
-              <li data-i18n="homelab.c1"><strong>RRHH</strong>: 8 contenedores (API Laravel, colas, tareas programadas, WebSockets con Reverb, front en Nuxt, nginx, MySQL y el sitio de documentación).</li>
+              <li data-i18n="homelab.c1"><strong>RRHH</strong>: 9 contenedores (API Laravel, colas, tareas programadas, WebSockets con Reverb, front en Nuxt, dos nginx —entrada y API—, MySQL y el sitio de documentación).</li>
               <li data-i18n="homelab.c5"><strong>Staging de RRHH</strong>: una copia aislada de producción donde mi compañero y yo desplegamos ramas para probarlas. A producción solo llega código que ya pasó bien por staging, siempre con backup previo y con versiones numeradas para volver atrás si algo falla.</li>
               <li data-i18n="homelab.c9"><strong>Panel de administración propio</strong> (Laravel 12, Nuxt 4 y un agente en Python sin dependencias que es la única vía hacia Docker): despliegues de staging y producción con un botón y la salida en directo, permisos por usuario y entorno, auditoría de todo, consultas de solo lectura a las bases de datos, avisos por email de despliegues, backups y seguridad, 2FA obligatorio e instalable como PWA.</li>
               <li data-i18n="homelab.c2"><strong>TicketWise</strong>: un único contenedor con la API en Node, la PWA, SQLite y el OCR con Tesseract.</li>
@@ -330,7 +330,7 @@
               <li data-i18n="homelab.c6"><strong>Monitorización</strong>: VictoriaMetrics y Grafana con métricas del equipo y de cada contenedor, logs centralizados con Loki y Alloy, y alertas por email (disco, RAM, temperatura, contenedores caídos).</li>
               <li data-i18n="homelab.c7"><strong>Backups automáticos</strong> cada noche de las bases de datos, archivos y configuración, con copias en el servidor y otra cifrada fuera, en Google Drive, con rclone. Si los datos no cambiaron no se vuelven a subir, y si un backup falla o no se sube llega un aviso por email.</li>
               <li data-i18n="homelab.c8"><strong>n8n</strong> para automatizaciones, con su propia base PostgreSQL.</li>
-              <li data-i18n="homelab.c4">Los paneles internos (Grafana, n8n, staging y el panel de administración) están protegidos con Cloudflare Access, y el panel además con 2FA; SSH solo con claves y túneles limitados por usuario; firewall revisado; actualizaciones de seguridad automáticas y versiones de imágenes fijadas.</li>
+              <li data-i18n="homelab.c4">Los paneles internos (Grafana, n8n, staging y el panel de administración) están protegidos con Cloudflare Access, y el panel además con 2FA; SSH solo con claves y túneles limitados por usuario; firewall revisado; actualizaciones de seguridad automáticas, versiones de imágenes fijadas y al día, y logs de Docker con rotación.</li>
             </ul>
 
             <h3 class="homelab__sub" data-i18n="homelab.next">Lo próximo que quiero aprender</h3>
